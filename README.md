@@ -1,8 +1,8 @@
 # creator-distill
 
-Turn a YouTube creator's channel into a structured, source-grounded Markdown brain that any fresh agent session can load to plan, critique, or execute using their methods.
+Distill a YouTube creator's channel once into a structured knowledge base of how they think, decide, and work. Later, run `/creator <name>` in any fresh chat to ask them about your own projects, stress-test a plan, or build something the way they would.
 
-Works with **Claude Code**, **Codex**, **Antigravity**, or any agent harness that supports Markdown skills (macOS, Linux, Windows). Zero pip dependencies (Python 3.10+ stdlib + `yt-dlp`).
+Works with any agent harness that supports skills (macOS, Linux, Windows). Zero pip dependencies (Python 3.10+ stdlib + `yt-dlp`).
 
 ---
 
