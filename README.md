@@ -1,6 +1,6 @@
 # creator-distill
 
-Turn a practitioner's YouTube channel into a structured, source-grounded Markdown brain that any fresh agent session can load to plan, critique, or execute using their methods.
+Turn a YouTube creator's channel into a structured, source-grounded Markdown brain that any fresh agent session can load to plan, critique, or execute using their methods.
 
 Works with **Claude Code**, **Codex**, **Antigravity**, or any agent harness that supports Markdown skills (macOS, Linux, Windows). Zero pip dependencies (Python 3.10+ stdlib + `yt-dlp`).
 
@@ -10,7 +10,7 @@ Works with **Claude Code**, **Codex**, **Antigravity**, or any agent harness tha
 
 When you find someone on YouTube with real field experience (an SEO strategist, a filmmaker, an operator, a coach), you usually want to apply how they think and work to your own projects without spending 60+ hours taking notes on their back catalog.
 
-Dumping transcripts into a single prompt or generating a flat summary rarely produces an agent you can actually work with. Summaries tend to strip out the exact details that separate a practitioner from generic LLM output:
+Dumping transcripts into a single prompt or generating a flat summary rarely produces an agent you can actually work with. Summaries tend to strip out the exact details that separate real experience from generic LLM output:
 
 - **Contra-defaults:** places where they explicitly push back against textbook or default advice
 - **If-then decision rules:** context, action, and exceptions
