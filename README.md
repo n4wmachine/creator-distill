@@ -64,7 +64,7 @@ Creators keep publishing. Instead of re-running everything from scratch:
 Copy both skill folders into your global skills directory (`~/.agents/skills/`):
 
 ```bash
-git clone https://github.com/<your-username>/creator-distill.git
+git clone https://github.com/n4wmachine/creator-distill.git
 mkdir -p ~/.agents/skills
 cp -r creator-distill/skills/creator-distill ~/.agents/skills/
 cp -r creator-distill/skills/creator ~/.agents/skills/
@@ -72,7 +72,7 @@ cp -r creator-distill/skills/creator ~/.agents/skills/
 
 Windows PowerShell:
 ```powershell
-git clone https://github.com/<your-username>/creator-distill.git
+git clone https://github.com/n4wmachine/creator-distill.git
 New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills" | Out-Null
 Copy-Item -Recurse -Force creator-distill\skills\creator-distill "$HOME\.agents\skills\"
 Copy-Item -Recurse -Force creator-distill\skills\creator "$HOME\.agents\skills\"
@@ -125,6 +125,9 @@ Copy-Item -Recurse -Force creator-distill\skills\creator "$HOME\.agents\skills\"
 
 # Run as an isolated subagent (keeps your main chat context clean)
 /creator <slug> --subagent Tear apart my landing page plan in plan.md honestly.
+
+# Optional personal memory across chats (persisted in ~/.agents/creators/<slug>/memory.md)
+# Tell the agent "save my progress" after a session — future /creator <slug> chats load it automatically alongside BRAIN.md (pass --fresh to skip memory completely).
 ```
 
 ---
@@ -141,6 +144,7 @@ Only compact text files remain permanently (~1–3 MB even for 50+ videos); `.ca
 ├── playbooks/            # Directly actionable step-by-step workflows
 │   └── <topic>.md
 ├── changelog.md          # Opinion shifts & Living-Brain updates over time
+├── memory.md             # Optional: personal user context, baselines & session log (untouched by /creator-distill)
 ├── sources/
 │   └── index.json        # Master index (status, dates, modes, visual_signal)
 ├── raw/                  # Immutable anti-summary extracts per video
