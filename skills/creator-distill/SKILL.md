@@ -80,7 +80,7 @@ Fetch cleaned, timestamped plaintext transcripts into `<creator_dir>/transcripts
 python "<SKILL_DIR>/scripts/fetch_transcript.py" --creator-dir "<CREATORS_ROOT>/<slug>" --all-selected
 ```
 
-Existing transcripts are skipped automatically (resume-safe). Original-language captions (`*-orig.*`) and regional manual tracks are prioritized over machine-translated captions. Missing captions on `visual` videos do not mark them `failed` (Phase 2b runs `/watch --engine gemini`).
+Existing transcripts are skipped automatically (resume-safe). Original-language captions (`*-orig.*`) and regional manual tracks are prioritized over machine-translated captions. Individual videos without subtitles are logged as `failed` without aborting the batch (and missing captions on `visual` videos do not mark them `failed`, since Phase 2b runs `/watch --engine gemini`).
 
 ---
 
@@ -130,6 +130,11 @@ Run the exact same phases using your host's native parallel subagents (e.g., `Ag
      ```bash
      python "<SKILL_DIR>/scripts/cleanup.py" --creator-dir "<creator_dir>"
      ```
+
+Both Path A and Path B guarantee:
+- **Phase 2b:** 1 fresh extraction agent per video (fault-isolated per video, `>90-min` time-block chunking, strictly following `references/extraction-schema.md`).
+- **Phase 3:** Map/Cluster (3a) -> parallel topic playbooks (3b) -> Brain Architect (3c), or Delta Synthesis with `changelog.md`.
+- **Phase 4:** Fresh calibration agent + critic with Hard-Fail Gates, max 1 refinement pass, then automatic `cleanup.py` on `.cache/` (permanent Markdown files and `transcripts/` are preserved).
 
 ### Final Report to User
 Briefly report:

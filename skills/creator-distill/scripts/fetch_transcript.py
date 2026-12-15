@@ -162,7 +162,7 @@ def fetch_one_transcript(
     creator_path: Path,
     source_id: str,
     url: str,
-    languages: tuple[str, ...] = ("de", "en"),
+    languages: tuple[str, ...] = ("en",),
     runner: Runner = default_runner,
 ) -> dict[str, Any]:
     transcripts_dir = Path(creator_path) / "transcripts"
@@ -246,7 +246,7 @@ def fetch_batch_transcripts(
     creator_path: Path,
     source_ids: list[str] | None = None,
     all_selected: bool = False,
-    languages: tuple[str, ...] = ("de", "en"),
+    languages: tuple[str, ...] = ("en",),
     delay_sec: float = 0.0,
     runner: Runner = default_runner,
 ) -> dict[str, Any]:
@@ -290,12 +290,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--creator-dir", type=Path, required=True)
     parser.add_argument("--source-ids", help="Comma-separated source IDs")
     parser.add_argument("--all-selected", action="store_true")
-    parser.add_argument("--languages", default="de,en")
+    parser.add_argument("--languages", default="en")
     parser.add_argument("--delay-sec", type=float, default=0.5)
     args = parser.parse_args(argv)
 
     sids = [s.strip() for s in args.source_ids.split(",") if s.strip()] if args.source_ids else None
-    langs = tuple(l.strip() for l in args.languages.split(",") if l.strip()) or ("de", "en")
+    langs = tuple(l.strip() for l in args.languages.split(",") if l.strip()) or ("en",)
     report = fetch_batch_transcripts(
         args.creator_dir,
         source_ids=sids,
