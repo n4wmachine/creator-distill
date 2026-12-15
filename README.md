@@ -10,7 +10,7 @@ Works with any agent harness that supports skills (macOS, Linux, Windows). Zero 
 
 ## Why This Exists
 
-When you find someone on YouTube with real field experience (an SEO strategist, a filmmaker, an operator, a coach), you usually want to apply how they think and work to your own projects without spending 60+ hours taking notes on their back catalog.
+When you follow a YouTube creator with real field experience (an SEO strategist, a filmmaker, an operator, a coach), watching their videos is great, but keeping dozens of hours of nuance in your head and applying it directly to your own projects weeks later is hard.
 
 Dumping transcripts into a single prompt or generating a flat summary rarely produces an agent you can actually work with. Summaries tend to strip out the exact details that separate real experience from generic LLM output:
 
