@@ -1,35 +1,32 @@
-# Reddit Post Draft (Feedback-First, Zero Hype)
+# Reddit Post Draft
 
 **Suggested Subreddits:** `r/ClaudeAI`, `r/codex`, `r/vibecoding`  
-**Title options:**
-1. *I built a 4-phase agent skill that distills a YouTube practitioner's channel into a reusable "Creator Brain" (without cringe roleplay) — looking for feedback*
-2. *Stop watching 80 hours of YouTube to learn one practitioner's mental models: built `creator-distill` (Claude Code / Codex / Antigravity) — feedback welcome*
+**Title:** Built a two-skill setup (`creator-distill` + `creator`) to turn a YouTube channel into a reusable agent context. Looking for feedback.
 
 ---
 
-## Body
+I built a small open-source skill setup (`creator-distill` + `creator`) that works in Claude Code, Codex, and Antigravity.
 
-I kept running into the same problem: I'd stumble onto a genuine practitioner on YouTube (an SEO strategist, an AI filmmaker, a CS2 coach — someone who clearly has real field experience, not a fake guru), and I wanted to internalize how they actually think and make decisions, without spending 60+ hours watching their back catalog.
+The goal wasn't to build another YouTube summarizer. When you find someone on YouTube who clearly knows their craft, a flat summary of their videos doesn't give you an agent you can actually work with. I wanted a structured context that a fresh chat can load so you can work *with* that creator's methods: plan a workflow, stress-test an idea, or get direct feedback based on how they actually make decisions.
 
-Naive "summarize their transcripts into one markdown file" prompts never worked for me. Summaries flatten out the exact stuff that separates a practitioner from generic LLM advice:
-- Where they **explicitly disagree** with textbook / default AI answers
-- Their **if-then decision trees** and edge-case exceptions
-- Small tactical nuances and parameters
-- How their opinion changed between 2023 and 2026
+### How the pipeline works
 
-So I built a two-skill setup (`creator-distill` + `creator`) that runs a 4-phase, fresh-context pipeline and compiles a modular folder under `~/.agents/creators/<slug>/`:
+1. **Catalog and approval (`yt-dlp`):** Pass a channel, playlist, or single video URL. It pulls the video list, filters out Shorts and announcements, and stops with a table so you can pick which videos to include and which mode to use (`transcript`, `hybrid`, or `full-visual` via `/watch`).
+2. **Parallel extraction (one fresh subagent per video):** Each video goes into its own file under `raw/` using a 7-part extraction schema: mental models, places where the creator pushes back against standard advice, if-then decision rules, concrete workflows with parameters, small tactical nuances, mistakes with real numbers, and the diagnostic questions they ask first. It also flags `visual_signal: high|low` when the speaker points to on-screen settings.
+3. **Multi-stage synthesis:** Fresh agents group the raw extracts into topic playbooks (`playbooks/*.md`) and compile a short entry file (`BRAIN.md`, 150 to 250 lines) with progressive disclosure routing, plus `heuristics.md`, `voice-and-lens.md`, and `changelog.md` to track when their advice changed over time.
+4. **Calibration check and cleanup:** A fresh agent loads only the compiled files and answers three domain questions plus one out-of-scope trap question. A critic checks those answers against `BRAIN.md` and `heuristics.md` and fails the run if the agent behaves like a quote bot, slips into forced roleplay, or makes up an answer to the trap question. Once it passes, `.cache/` is wiped and only Markdown files and cleaned transcripts stay on disk.
 
-1. **Discovery + User-Gate (`yt-dlp`):** Catalogs the channel (or resolves the channel from a single video URL), filters Shorts/fluff, and pauses for you to approve the list and mode (`transcript`, `hybrid`, or `full-visual` via `/watch`).
-2. **Parallel Extraction (1 fresh subagent per video):** Extracts into a strict 7-bucket Anti-Summary schema (mental models, contra-defaults, if-then rules, workflows, subtle nuances, mistakes with numbers, diagnostic first-questions) + flags `visual_signal: high|low` if the creator points at on-screen settings.
-3. **Multi-Stage Synthesis:** Clusters into 3–7 topic playbooks, then compiles a compact `BRAIN.md` (150–250 lines) with progressive disclosure routing, `heuristics.md`, `voice-and-lens.md`, and `changelog.md`.
-4. **Fresh-Agent Calibration Gate + Cleanup:** A brand-new agent loads *only* the compiled Brain and answers 3 domain questions + 1 out-of-scope trap question. A critic checks for 3 hard-fail modes: **Quote-Bot** (*"In video X at 12:40 they say..."*), **Cringe-Roleplay**, and **Hallucinated-Position** on the trap question. Once it passes, `.cache/` is wiped and only clean Markdown + cleaned transcripts remain.
+### Daily use and updates
 
-It also works as a **Living Brain** (`/creator-distill update <slug>` only extracts new uploads and logs opinion shifts in `changelog.md`, and `--upgrade-visual --only-high-signal` upgrades only the screen-heavy videos later).
+- `/creator <slug>` loads `BRAIN.md` in your current chat and pulls in only the matching playbook so you can run their workflows or get direct feedback.
+- `/creator <slug> --subagent` runs the same brain in an isolated subagent so your main session stays clean.
+- `/creator-distill update <slug>` diffs the channel for new uploads, extracts only the new videos, merges the changes, and logs revised positions in `changelog.md`.
+- If you start cheap in `--mode transcript`, running `--upgrade-visual --only-high-signal` later re-extracts only the screen-heavy videos visually.
 
-Repo (MIT, Python stdlib + `yt-dlp`, works on Claude Code, Codex, and Antigravity):  
-`https://github.com/<your-username>/creator-distill`
+**Repo (MIT, Python stdlib + `yt-dlp`):** `https://github.com/<your-username>/creator-distill`
 
-I've tested it on a couple of real channels (including a CS2 pro/analyst channel — worked way better than expected), and I'm mainly looking for **honest feedback** from people who build/use agent skills:
-- Anything brittle in the extraction/synthesis split?
-- How would you improve the calibration gate so it never regresses into generic LLM advice?
-- Would you want podcast/blog sources next, or keep it focused?
+I've tested it on a handful of channels so far and the outputs held up much better than I expected once the calibration gate was in place. I'd love honest feedback from people who build or use agent skills:
+
+- Do you see any weak spots in the extraction/synthesis split?
+- How would you harden the calibration check so longer channels don't drift back toward generic LLM advice?
+- Would you keep this YouTube-only or add podcast/blog sources next?
