@@ -4,6 +4,8 @@ Distill a YouTube creator's channel once into a structured knowledge base of how
 
 Works with any agent harness that supports skills (macOS, Linux, Windows). Zero pip dependencies (Python 3.10+ stdlib + `yt-dlp`).
 
+![creator-distill overview](docs/overview.png)
+
 ---
 
 ## Why This Exists
