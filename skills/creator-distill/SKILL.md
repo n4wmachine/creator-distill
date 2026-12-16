@@ -57,9 +57,11 @@ Builds or updates a source-grounded, reusable **Creator Brain** under `~/.agents
    *(On `--upgrade-visual`, run Phase 2b on `upgraded_source_ids` + Phase 3 as `rebuild`; on pure `--rebuild`, jump directly to Phase 3.)*
 
 2. **Preflight for `visual` videos (only when `hybrid`, `full-visual`, `--reextract --mode visual`, or `--upgrade-visual` is used):**
-   ```bash
-   python "<WATCH_SKILL_DIR>/scripts/setup.py" --json
-   ```
+   - First check if `<WATCH_SKILL_DIR>/scripts/setup.py` exists. If `/watch` is not installed, tell the user clearly that `hybrid`/`full-visual` requires the optional `/watch` skill (`https://github.com/bradautomates/claude-video`) and offer to either install it first or continue right away in pure `transcript` mode (which needs only Python + `yt-dlp` and can be visually upgraded later).
+   - Otherwise run:
+     ```bash
+     python "<WATCH_SKILL_DIR>/scripts/setup.py" --json
+     ```
    - If `gemini_key_present` is `false`: inform the user clearly and offer either setting up a Gemini key via `/watch`, using `--engine local`, or continuing in pure `transcript` mode.
 
 3. **Curation & Mandatory User-Gate (NEVER skip):**
