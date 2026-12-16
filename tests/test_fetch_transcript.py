@@ -96,6 +96,16 @@ def test_pick_subtitle_prefers_orig_over_translated_and_avoids_prefix_collision(
     assert picked.name == "v1.en-orig.vtt"
 
 
+def test_pick_subtitle_prefers_requested_language_when_multiple_orig_tracks_exist(tmp_path):
+    (tmp_path / "v2.bn-orig.vtt").write_text("bengali dub", encoding="utf-8")
+    (tmp_path / "v2.de-orig.vtt").write_text("german dub", encoding="utf-8")
+    (tmp_path / "v2.en-orig.vtt").write_text("english original", encoding="utf-8")
+
+    picked = _pick_best_subtitle_file(tmp_path, "v2", ("en",))
+    assert picked is not None
+    assert picked.name == "v2.en-orig.vtt"
+
+
 def test_visual_video_without_captions_stays_selected_and_retry_recovers_failed(tmp_path):
     idx = load_or_init_index(tmp_path, "demo")
     merge_discovered_sources(

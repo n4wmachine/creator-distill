@@ -145,10 +145,18 @@ def _pick_best_subtitle_file(subs_dir: Path, source_id: str, languages: tuple[st
                 candidates.append(p)
     if not candidates:
         return None
-    # Always prioritize original spoken language tracks (*-orig.*) over machine-translated tracks
+    # 1. Prioritize original spoken language tracks (*-orig.*) matching preferred languages
+    for lang in languages:
+        ll = lang.lower()
+        for path in candidates:
+            name = path.name.lower()
+            if "-orig." in name and (f".{ll}-orig." in name or f".{ll}-" in name):
+                return path
+    # 2. Fall back to any other *-orig.* track (e.g. non-English channel with default languages)
     for path in candidates:
         if "-orig." in path.name.lower():
             return path
+    # 3. Preferred language non-orig tracks
     for lang in languages:
         ll = lang.lower()
         for path in candidates:
@@ -176,16 +184,19 @@ def fetch_one_transcript(
     subs_dir = Path(creator_path) / ".cache" / "subs"
     subs_dir.mkdir(parents=True, exist_ok=True)
     manual_lang_arg = ",".join(f"{l}.*,{l}" for l in languages)
+    preferred_orig_arg = ",".join(f"{l}-orig,{l}.*-orig" for l in languages)
     fallback_auto_lang_arg = ",".join(languages)
     out_tmpl = str(subs_dir / f"{source_id}.%(ext)s")
 
-    # Try manual subtitles first, then original-language auto-captions (*-orig), then language fallback.
+    # Try manual subtitles first, then preferred-language *-orig auto-captions, then preferred-language auto-captions,
+    # and only fall back to any *-orig track (e.g. non-English channels) if nothing matched.
     # If yt-dlp exits non-zero on a secondary track (e.g. HTTP 429 on a translated track), salvage any valid file already downloaded.
     last_exc: Exception | None = None
     attempts = (
         ("--write-sub", manual_lang_arg),
-        ("--write-auto-sub", ".*-orig"),
+        ("--write-auto-sub", preferred_orig_arg),
         ("--write-auto-sub", fallback_auto_lang_arg),
+        ("--write-auto-sub", ".*-orig"),
     )
     sub_file: Path | None = None
     for sub_flag, lang_arg in attempts:
