@@ -7,9 +7,11 @@ Args:
     batch_size (int): Max concurrent extraction agents per batch (default 5)
     skill_dir (str): Absolute path to creator-distill skill directory
     watch_skill_dir (str): Absolute path to watch skill directory
+    watch_engine (str): "auto" | "local" | "gemini" (default "auto": uses gemini if GEMINI_API_KEY is set, otherwise local)
 """
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -22,6 +24,26 @@ source_ids = list(args.get("source_ids") or [])
 batch_size = max(1, int(args.get("batch_size", 5)))
 skill_dir = Path(args.get("skill_dir") or (Path.home() / ".agents" / "skills" / "creator-distill")).expanduser()
 watch_skill_dir = Path(args.get("watch_skill_dir") or (Path.home() / ".agents" / "skills" / "watch")).expanduser()
+watch_engine_arg = str(args.get("watch_engine") or "auto").strip().lower()
+
+
+def _has_gemini_key(wdir: Path) -> bool:
+    if os.environ.get("GEMINI_API_KEY", "").strip():
+        return True
+    env_file = wdir / ".env"
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8", errors="replace").splitlines():
+            m = re.match(r"^\s*GEMINI_API_KEY\s*=\s*(.+?)\s*$", line)
+            if m and m.group(1).strip().strip("\"'"):
+                return True
+    return False
+
+
+resolved_watch_engine = (
+    watch_engine_arg
+    if watch_engine_arg in ("local", "gemini")
+    else ("gemini" if _has_gemini_key(watch_skill_dir) else "local")
+)
 
 (creator_dir / "raw").mkdir(parents=True, exist_ok=True)
 (creator_dir / "playbooks").mkdir(parents=True, exist_ok=True)
@@ -66,22 +88,38 @@ if run_mode != "rebuild" and source_ids:
         watch_out = creator_dir / ".cache" / "watch" / sid
         visual_note = ""
         if mode == "visual":
-            visual_note = (
-                f"\n- This video has `mode: visual`. Run `/watch` explicitly in Gemini mode:\n"
-                f"  `python \"{watch_skill_dir / 'scripts' / 'watch.py'}\" \"{src['url']}\" --engine gemini "
-                f"--out-dir \"{watch_out}\" "
-                f"--question \"Extract all on-screen workflows, tools, settings, parameters, "
-                f"node graphs, slides, and step sequences with timestamps.\"`\n"
-                f"  Combine the visual findings with the transcript (if present)."
-            )
+            if resolved_watch_engine == "gemini":
+                visual_note = (
+                    f"\n- This video has `mode: visual`. Run `/watch` in Gemini mode:\n"
+                    f"  `python \"{watch_skill_dir / 'scripts' / 'watch.py'}\" \"{src['url']}\" --engine gemini "
+                    f"--out-dir \"{watch_out}\" "
+                    f"--question \"Extract all on-screen workflows, tools, settings, parameters, "
+                    f"node graphs, slides, and step sequences with timestamps.\"`\n"
+                    f"  Combine the visual findings with the transcript (if present)."
+                )
+            else:
+                visual_note = (
+                    f"\n- This video has `mode: visual`. Run `/watch` in local mode (no Gemini API key required):\n"
+                    f"  `python \"{watch_skill_dir / 'scripts' / 'watch.py'}\" \"{src['url']}\" --engine local "
+                    f"--out-dir \"{watch_out}\"`\n"
+                    f"  Then inspect the extracted frames and transcript inside `{watch_out}` with your file/image reader to capture all on-screen workflows, tools, settings, parameters, slides, and step sequences, and combine them with `{transcript_file}` (if present)."
+                )
         elif not transcript_file.exists():
-            visual_note = (
-                f"\n- No YouTube transcript was available for this video. Fall back to `/watch --engine gemini`:\n"
-                f"  `python \"{watch_skill_dir / 'scripts' / 'watch.py'}\" \"{src['url']}\" --engine gemini "
-                f"--out-dir \"{watch_out}\" "
-                f"--question \"Extract all mental models, contra-defaults, if-then rules, workflows, "
-                f"tricks/nuances, warnings, and diagnostic patterns with timestamps.\"`"
-            )
+            if resolved_watch_engine == "gemini":
+                visual_note = (
+                    f"\n- No YouTube transcript was available for this video. Fall back to `/watch --engine gemini`:\n"
+                    f"  `python \"{watch_skill_dir / 'scripts' / 'watch.py'}\" \"{src['url']}\" --engine gemini "
+                    f"--out-dir \"{watch_out}\" "
+                    f"--question \"Extract all mental models, contra-defaults, if-then rules, workflows, "
+                    f"tricks/nuances, warnings, and diagnostic patterns with timestamps.\"`"
+                )
+            else:
+                visual_note = (
+                    f"\n- No YouTube transcript was available for this video. Fall back to `/watch --engine local`:\n"
+                    f"  `python \"{watch_skill_dir / 'scripts' / 'watch.py'}\" \"{src['url']}\" --engine local "
+                    f"--out-dir \"{watch_out}\"`\n"
+                    f"  Then read the generated transcript and inspect key frames inside `{watch_out}`."
+                )
         long_note = ""
         if int(src.get("duration_sec") or 0) > 5400:
             long_note = "\n- Video is longer than 90 minutes: read the transcript in clean time blocks so nothing near the end is lost."

@@ -62,7 +62,7 @@ Builds or updates a source-grounded, reusable **Creator Brain** under `~/.agents
      ```bash
      python "<WATCH_SKILL_DIR>/scripts/setup.py" --json
      ```
-   - If `gemini_key_present` is `false`: inform the user clearly and offer either setting up a Gemini key via `/watch`, using `--engine local`, or continuing in pure `transcript` mode.
+   - If `gemini_key_present` is `false`: **do not block** on a Gemini API key. `/watch --engine local` works out of the box without any API key (extracts keyframes + transcript locally). Briefly let the user know that `visual` videos will run with `/watch --engine local` by default (and mention they can optionally set a `GEMINI_API_KEY` for faster cloud video analysis or switch to `transcript`-only mode).
 
 3. **Curation & Mandatory User-Gate (NEVER skip):**
    - Filter obvious fluff (Shorts `< 120s`, announcements, duplicates) from `candidates`, propose 15–40 high-substance videos (on `update`: only new videos), and mark screen-demo/workflow videos as `visual` in `hybrid` mode.
@@ -101,10 +101,12 @@ Invoke `run_workflow`:
     "source_ids": ["<id1>", "<id2>"],
     "batch_size": 5,
     "skill_dir": "~/.agents/skills/creator-distill",
-    "watch_skill_dir": "~/.agents/skills/watch"
+    "watch_skill_dir": "~/.agents/skills/watch",
+    "watch_engine": "auto"
   }
   ```
   - `run_mode`: `"initial"`, `"delta"` (Living-Brain update), or `"rebuild"`.
+  - `watch_engine`: `"auto"` (default — uses `gemini` if `GEMINI_API_KEY` is configured, otherwise automatically uses `local`), `"local"`, or `"gemini"`.
 
 #### Path B — Platform-Agnostic Fallback (Claude Code, Codex & Any Host Without `run_workflow`)
 
@@ -113,11 +115,14 @@ Run the exact same phases using your host's native parallel subagents (e.g., `Ag
 1. **Phase 2b (Parallel Extraction — 1 fresh subagent per video, batches of up to 5):**
    - Ensure `<creator_dir>/raw/` exists.
    - Each subagent processes ONE video, reads `<SKILL_DIR>/references/extraction-schema.md` and `<creator_dir>/transcripts/<source_id>.txt` (if present), and writes `<creator_dir>/raw/<source_id>.md` (including `visual_signal: high|low`).
-   - **Visual videos (`mode: visual`) and captionless fallbacks:** Run the installed `/watch` script directly:
+   - **Visual videos (`mode: visual`) and captionless fallbacks:** Run the installed `/watch` script directly — use `--engine local` by default when no `GEMINI_API_KEY` is configured (or `--engine gemini` if a key is present):
      ```bash
+     # Default without API key (extracts frames + transcript into --out-dir for the subagent's image reader):
+     python "<WATCH_SKILL_DIR>/scripts/watch.py" "<VIDEO_URL>" --engine local --out-dir "<creator_dir>/.cache/watch/<source_id>"
+
+     # Optional faster cloud engine when GEMINI_API_KEY is configured:
      python "<WATCH_SKILL_DIR>/scripts/watch.py" "<VIDEO_URL>" --engine gemini --out-dir "<creator_dir>/.cache/watch/<source_id>" --question "Extract all on-screen workflows, tools, settings, parameters, slides, and step sequences with timestamps."
      ```
-     *(Without a `GEMINI_API_KEY`, `--engine local` extracts frames + transcript into `--out-dir` for the subagent's image reader.)*
    - Update `sources/index.json` after each batch (`status: "extracted"`, `raw_path`, `visual_signal`, or `status: "failed"` + `error`).
 2. **Phase 3 (Multi-Stage Synthesis with Fresh Subagents per `<SKILL_DIR>/references/synthesis-rubric.md`):**
    - On `initial` / `rebuild` (clear stale `playbooks/*.md` first on `rebuild`):
