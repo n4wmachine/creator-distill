@@ -148,6 +148,28 @@ Copy-Item -Recurse -Force creator-distill\skills\creator "$HOME\.agents\skills\"
 /creator jury <topic> Review my pitch: "..."
 ```
 
+<details>
+<summary>Example output: <code>/creator jury B2B outbound "We build websites that bring leads."</code></summary>
+
+Each creator runs in its own isolated subagent (names anonymized):
+
+- **Creator A (Buyer Psychology):** Fails as an opener — pitches a solution before any problem is visible, triggering instant pushback. *Rewrite:* test the status quo with an easy out, then stay silent.
+- **Creator B (Cold Calling):** Sells the vehicle ("website") instead of the outcome, with no niche or pain point. *Rewrite:* lead with a concrete outcome + timeframe for one specific niche and ask for a 15-min call.
+- **Creator C (GTM & Outbound):** Generic pitch with no trigger or "why now?" and high perceived effort. *Rewrite:* skip the pitch and offer a free 3-min teardown with one immediate fix.
+- **Creator D (Agency Positioning):** Broken causal chain (`traffic × conversion = leads`) — a website only controls conversion. *Rewrite:* sell only the conversion lift on existing traffic, framed around stopping wasted ad spend.
+
+**Consensus:** All four reject the pitch — pick one specific niche, lead with a concrete loss/problem instead of "we build...", and drop vague "leads".
+
+**Where they genuinely disagree:**
+
+| Trade-off | Camp A | Camp B |
+| :--- | :--- | :--- |
+| **Claims vs. no pitch** | Outcome claim with timeframe (B, D) | No claims on cold outreach — triggers resistance (A, C) |
+| **End goal vs. scope** | Promise booked jobs (B) | Promise only conversion rate on existing traffic (D) |
+| **Next step** | Push for a 15-min call (B) | Free teardown upfront (C) or just test for pain (A) |
+
+</details>
+
 ---
 
 ## Output Structure (`~/.agents/creators/<slug>/`)
