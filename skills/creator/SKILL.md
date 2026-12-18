@@ -33,6 +33,11 @@ Loads knowledge libraries built by `/creator-distill` from `~/.agents/creators/`
      - the user's concrete task (either **Sparring/Critique** on a plan/concept or **Execution/Drafting** using the creator's methods) plus relevant context/file paths.
    - Relay the subagent's unvarnished critique or deliverable cleanly back to the user.
 
+4. **`/creator jury <topic> [task/file/screenshot]` (Parallel Multi-Creator Jury)**
+   - Briefly read the `#` headings of all existing `BRAIN.md` files in `~/.agents/creators/` (as in Rule 1) and automatically pick the **2–4 most relevant creators** for `<topic>` (briefly state who you picked).
+   - Launch each selected creator **in parallel as its own completely isolated subagent** following Rule 3 (none of them sees the others' replies — never blend them in the main chat).
+   - Return a compact, clearly separated summary: (a) **each individual, unvarnished take** per creator, (b) **consensus** (act on right away), and (c) **genuine trade-offs / contradictions** (for the user to decide).
+
 ---
 
 ## Binding Operating Rules (Direct AND Subagent Mode)

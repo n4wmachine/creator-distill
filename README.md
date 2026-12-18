@@ -143,6 +143,9 @@ Copy-Item -Recurse -Force creator-distill\skills\creator "$HOME\.agents\skills\"
 
 # Ignore optional memory.md for a zero-bias pass
 /creator <slug> --fresh Review this draft from scratch.
+
+# Run 2–4 matching creators in parallel as an isolated jury (individual takes + consensus + trade-offs)
+/creator jury <topic> Review my pitch: "..."
 ```
 
 ---
