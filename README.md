@@ -144,14 +144,17 @@ Copy-Item -Recurse -Force creator-distill\skills\creator "$HOME\.agents\skills\"
 # Ignore optional memory.md for a zero-bias pass
 /creator <slug> --fresh Review this draft from scratch.
 
-# Run 2–4 matching creators in parallel as an isolated jury (individual takes + consensus + trade-offs)
+# Run 2–4 matching creators in parallel as an isolated jury
 /creator jury <topic> Review my pitch: "..."
 ```
 
-<details>
-<summary>Example output: <code>/creator jury B2B outbound "We build websites that bring leads."</code></summary>
+---
 
-Each creator runs in its own isolated subagent (names anonymized):
+## Example: `/creator jury` in Action
+
+Prompt: `/creator jury B2B outbound "We build websites that bring leads."`
+
+Each creator runs in its own isolated subagent so they stay sharp instead of blending into a generic compromise (names anonymized):
 
 - **Creator A (Buyer Psychology):** Fails as an opener — pitches a solution before any problem is visible, triggering instant pushback. *Rewrite:* test the status quo with an easy out, then stay silent.
 - **Creator B (Cold Calling):** Sells the vehicle ("website") instead of the outcome, with no niche or pain point. *Rewrite:* lead with a concrete outcome + timeframe for one specific niche and ask for a 15-min call.
@@ -167,8 +170,6 @@ Each creator runs in its own isolated subagent (names anonymized):
 | **Claims vs. no pitch** | Outcome claim with timeframe (B, D) | No claims on cold outreach — triggers resistance (A, C) |
 | **End goal vs. scope** | Promise booked jobs (B) | Promise only conversion rate on existing traffic (D) |
 | **Next step** | Push for a 15-min call (B) | Free teardown upfront (C) or just test for pain (A) |
-
-</details>
 
 ---
 
