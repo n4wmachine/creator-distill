@@ -150,26 +150,7 @@ Copy-Item -Recurse -Force creator-distill\skills\creator "$HOME\.agents\skills\"
 
 ### Optional: Parallel Jury (`/creator jury`)
 
-If you have multiple distilled creators on the same topic, `/creator jury <topic>` runs the 2–4 most relevant ones in parallel as separate subagents. None of them sees the others' replies, so their opinions don't get averaged out into a generic compromise.
-
-**Sample run (sales, creator names anonymized):**
-
-> `/creator jury B2B outbound "We build websites that bring leads."`
-
-- **Creator A (Buyer Psychology):** Fails as an opener because it pitches a solution before any problem is visible. *Rewrite:* ask about the status quo with an easy out, then stay silent.
-- **Creator B (Cold Calling):** Sells the vehicle ("website") instead of the outcome, with no niche or pain point. *Rewrite:* lead with a concrete outcome and timeframe for one specific niche, then ask for a 15-min call.
-- **Creator C (GTM & Outbound):** Generic pitch with no trigger ("why now?") and high perceived effort. *Rewrite:* skip the pitch and offer a free 3-min teardown with one immediate fix.
-- **Creator D (Agency Positioning):** Broken chain (`traffic × conversion = leads`), since a website only controls conversion. *Rewrite:* sell only the conversion lift on existing traffic, framed around stopping wasted ad spend.
-
-**Consensus:** All four reject the pitch. Pick one specific niche, start with a concrete problem or loss instead of "we build...", and drop vague "leads".
-
-**Disagreements:**
-
-| Trade-off | Camp A | Camp B |
-| :--- | :--- | :--- |
-| **Claims vs. no pitch** | Outcome claim with timeframe (B, D) | No claims on cold outreach, triggers resistance (A, C) |
-| **End goal vs. scope** | Promise booked jobs (B) | Promise only conversion rate on existing traffic (D) |
-| **Next step** | Push for a 15-min call (B) | Free teardown upfront (C) or just test for pain (A) |
+If you have multiple distilled creators on the same topic, `/creator jury <topic>` runs the 2–4 most relevant ones in parallel as separate subagents. None of them sees the others' replies, so their viewpoints don't get averaged out into a generic compromise. You get each individual take, where they agree, and where they contradict each other.
 
 ---
 
