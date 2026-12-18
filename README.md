@@ -65,7 +65,12 @@ When you use a creator as a recurring sparring partner or coach across multiple 
 
 ## Installation
 
-### Quick Install (Paste Into Your Agent)
+### Quick Install (CLI / `skills.sh`)
+```bash
+npx skills add n4wmachine/creator-distill
+```
+
+### Or Paste Into Your Agent
 ```text
 Install the creator-distill and creator skills from https://github.com/n4wmachine/creator-distill into my global skills folder, check that Python 3.10+ and yt-dlp are available, and let me know when they're ready to use.
 ```
