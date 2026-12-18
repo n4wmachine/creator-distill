@@ -150,7 +150,7 @@ Copy-Item -Recurse -Force creator-distill\skills\creator "$HOME\.agents\skills\"
 
 ### Optional: Parallel Jury (`/creator jury`)
 
-If you have multiple distilled creators in the same topic (e.g., design, coding, filmmaking, coaching, or sales), `/creator jury <topic>` runs the 2–4 most relevant ones in parallel as separate subagents. None of them sees the others' replies, so their opinions don't get averaged out into a generic compromise.
+If you have multiple distilled creators on the same topic, `/creator jury <topic>` runs the 2–4 most relevant ones in parallel as separate subagents. None of them sees the others' replies, so their opinions don't get averaged out into a generic compromise.
 
 **Sample run (sales, creator names anonymized):**
 
