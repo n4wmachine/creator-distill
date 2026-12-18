@@ -148,13 +148,9 @@ Copy-Item -Recurse -Force creator-distill\skills\creator "$HOME\.agents\skills\"
 /creator jury <topic> Review my pitch: "..."
 ```
 
----
+### Optional: Parallel Jury (`/creator jury`)
 
-## Example: `/creator jury` in Action
-
-Prompt: `/creator jury B2B outbound "We build websites that bring leads."`
-
-Each creator runs in its own isolated subagent so they stay sharp instead of blending into a generic compromise (names anonymized):
+If you have multiple distilled creators in the same domain, `/creator jury <topic>` runs the 2–4 most relevant ones in parallel as isolated subagents so their viewpoints don't get blended together. Example (`"We build websites that bring leads."`, anonymized):
 
 - **Creator A (Buyer Psychology):** Fails as an opener — pitches a solution before any problem is visible, triggering instant pushback. *Rewrite:* test the status quo with an easy out, then stay silent.
 - **Creator B (Cold Calling):** Sells the vehicle ("website") instead of the outcome, with no niche or pain point. *Rewrite:* lead with a concrete outcome + timeframe for one specific niche and ask for a 15-min call.
